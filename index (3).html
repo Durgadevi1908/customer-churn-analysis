@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive customer churn analysis dashboard">
+  <title>Customer Churn Analysis</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><p class="eyebrow">CUSTOMER INTELLIGENCE</p><h1>Customer Churn Analysis</h1>
+    <p class="subtitle">Understand cancellations. Discover retention opportunities.</p></div>
+    <span class="live-tag">● SAMPLE DATA</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div><h2>Overview</h2><p>Explore subscription cancellations, customer engagement and the factors associated with churn.</p></div>
+      <label class="filter-label">Subscription plan
+        <select id="planFilter"><option value="All">All plans</option><option>Basic</option><option>Standard</option><option>Premium</option></select>
+      </label>
+    </section>
+
+    <section class="metrics">
+      <article class="metric-card"><span>Total customers</span><strong id="totalCustomers">—</strong><small>Customers in current view</small></article>
+      <article class="metric-card"><span>Churned customers</span><strong id="churnedCustomers">—</strong><small>Subscriptions cancelled</small></article>
+      <article class="metric-card"><span>Churn rate</span><strong id="churnRate">—</strong><small>Churned / total customers</small></article>
+      <article class="metric-card"><span>Avg. monthly usage</span><strong id="avgUsage">—</strong><small>Hours per customer</small></article>
+    </section>
+
+    <section class="chart-grid">
+      <article class="panel"><h3>Churn by subscription plan</h3><p class="panel-note">Number of customers by status</p><canvas id="planChart"></canvas></article>
+      <article class="panel"><h3>Churn by engagement level</h3><p class="panel-note">Engagement is based on monthly app usage</p><canvas id="engagementChart"></canvas></article>
+      <article class="panel"><h3>Average monthly usage</h3><p class="panel-note">Churned vs. retained customers</p><canvas id="usageChart"></canvas></article>
+      <article class="panel"><h3>Churn by support tickets</h3><p class="panel-note">Customers grouped by number of tickets</p><canvas id="ticketsChart"></canvas></article>
+    </section>
+
+    <section class="panel insights">
+      <div><p class="eyebrow">WHAT THE DATA SAYS</p><h2>Key findings & retention actions</h2></div>
+      <div id="insightsList" class="insight-list"></div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="table-heading"><div><h2>Customer records</h2><p class="panel-note">Sample data included with this project</p></div><input id="searchInput" type="search" placeholder="Search customer or plan..."></div>
+      <div class="table-wrap"><table><thead><tr><th>Customer ID</th><th>Plan</th><th>Monthly usage</th><th>Login days</th><th>Support tickets</th><th>Status</th></tr></thead><tbody id="customerTable"></tbody></table></div>
+      <p id="recordCount" class="record-count"></p>
+    </section>
+    <p class="disclaimer">Demo project using generated sample data. Replace <code>data.csv</code> with your own appropriately anonymized customer data for real analysis.</p>
+  </main>
+  <footer>Customer Churn Analysis · Built with HTML, CSS & JavaScript</footer>
+  <script src="script.js"></script>
+</body>
+</html>
